@@ -75,7 +75,7 @@ class RenderingAudioContext extends BaseAudioContext {
     const iterations = Math.ceil(duration * this.sampleRate / blockSize);
     const bufferLength = blockSize * iterations;
     const numberOfChannels = this._format.channels;
-    const buffers = nmap(numberOfChannels, () => new Float32Array(bufferLength));
+    const buffers = nmap(numberOfChannels, () => new Float64Array(bufferLength));
 
     impl.changeState(RUNNING);
 
@@ -95,7 +95,7 @@ class RenderingAudioContext extends BaseAudioContext {
     const numberOfChannels = this._format.channels;
     const length = this._rendered.reduce((length, buffers) => length + buffers[0].length, 0);
     const sampleRate = this._format.sampleRate;
-    const channelData = nmap(numberOfChannels, () => new Float32Array(length));
+    const channelData = nmap(numberOfChannels, () => new Float64Array(length));
     const audioData = { numberOfChannels, length, sampleRate, channelData };
 
     let offset = 0;

@@ -41,6 +41,14 @@ class DynamicsCompressorNode extends AudioNode {
     this._ratio = this.addParam(CONTROL_RATE, ratio);
     this._attack = this.addParam(CONTROL_RATE, attack);
     this._release = this.addParam(CONTROL_RATE, release);
+
+    this.dspInit();
+
+    // Keep the compressed signal in double precision so that the rendered
+    // result is exported with the full resolution of the computed gain.
+    const outputBus = this.outputs[0].bus;
+
+    outputBus.audioData.channelData = outputBus.audioData.channelData.map(data => new Float64Array(data.length));
   }
 
   /**
@@ -67,9 +75,8 @@ class DynamicsCompressorNode extends AudioNode {
   /**
    * @return {number}
    */
-  /* istanbul ignore next */
   getReduction() {
-    throw new TypeError("NOT YET IMPLEMENTED");
+    return 20 * Math.log10(this._lastGain);
   }
 
   /**

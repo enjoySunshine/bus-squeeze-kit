@@ -27,6 +27,12 @@ class AudioDestinationNode extends AudioNode {
       allowedMaxChannelCount: numberOfChannels
     });
 
+    // Sum the incoming signals in double precision so that the rendered
+    // result keeps the full resolution of each connected source.
+    const inputBus = this.inputs[0].bus;
+
+    inputBus.audioData.channelData = inputBus.audioData.channelData.map(data => new Float64Array(data.length));
+
     this._numberOfChannels = numberOfChannels|0;
     this._destinationChannelData = this.inputs[0].bus.getChannelData();
   }
